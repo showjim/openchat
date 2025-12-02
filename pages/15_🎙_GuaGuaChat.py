@@ -246,7 +246,7 @@ def main():
                                         index=0,
                                         on_change=set_reload_mode)
             aa_llm_model = st.selectbox(label="`1. LLM Model`",
-                                        options=["deepseek/deepseek-chat-v3-0324", "openai/gpt-4.1",
+                                        options=["deepseek/deepseek-v3.2", "openai/gpt-4.1",
                                                  "google/gemini-2.5-flash", "anthropic/claude-sonnet-4"],
                                         index=0,
                                         on_change=set_reload_flag)
