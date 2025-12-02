@@ -274,17 +274,12 @@ async def main():
                                         index=0,
                                         on_change=set_reload_mode)
             aa_llm_model = st.selectbox(label="`1. LLM Model`",
-                                        options=["google/gemini-2.5-flash",
-                                                 "google/gemini-2.5-pro",
-                                                 "anthropic/claude-sonnet-4",
-                                                 "anthropic/claude-3.7-sonnet",
-                                                 "qwen/qwen3-coder",
-                                                 "moonshotai/kimi-k2",
+                                        options=["deepseek/deepseek-v3.2",
                                                  "deepseek/deepseek-r1",
-                                                 "deepseek/deepseek-chat-v3-0324",
-                                                 "deepseek/deepseek-chat-v3-0324:free",
-                                                 "openai/gpt-4o-mini",
-                                                 "openai/gpt-4o"
+                                                 "openai/gpt-5.1",
+                                                 "anthropic/claude-sonnet-4.5",
+                                                 "google/gemini-2.5-pro",
+                                                 "minimax/minimax-m2"
                                                  ],
                                         index=0,
                                         on_change=set_reload_flag)
