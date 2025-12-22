@@ -128,7 +128,7 @@ def display_message(messages):
                     st.markdown(message["content"]["answers"])
 
 
-async def call_openrouter(model: str, messages: List, temperature: float, max_tokens: int, enable_reasoning: bool):
+async def call_openrouter(model: str, messages: List, temperature: float, max_tokens: int, enable_reasoning: str):
     # initial
     url = "https://openrouter.ai/api/v1/chat/completions"
     OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -139,7 +139,9 @@ async def call_openrouter(model: str, messages: List, temperature: float, max_to
     payload = {
         "model": model,
         "messages": messages,
-        "include_reasoning": enable_reasoning,
+        "reasoning": {
+            "effort": enable_reasoning
+        },
         "stream": True,
         "Temperature": temperature,
         "max_tokens": max_tokens,
@@ -321,10 +323,11 @@ async def main():
                                               value=5,
                                               on_change=set_reload_flag
                                               )
-            aa_enable_reasoning = st.checkbox(label="`5. Enable Reasoning`",
-                                              value=False,
-                                              on_change=set_reload_flag
-                                              )
+            aa_enable_reasoning = st.select_slider(label="`5. Enable Reasoning`",
+                                                   options=["none", "minimal", "low", "medium", "high", "xhigh"],
+                                                   value="none",
+                                                   on_change=set_reload_flag
+                                                   )
 
         if st.session_state["OpenChatReloadMode"] == True:
             system_prompt = chatbot.select_chat_mode(aa_chat_mode)
