@@ -304,6 +304,8 @@ async def main():
                 st.session_state["OpenAvatarImg"] = "./img/logo/qwen-logo.png"
             elif "claude" in aa_llm_model:
                 st.session_state["OpenAvatarImg"] = "./img/logo/Claude-logo.png"
+            elif "kimi" in aa_llm_model:
+                st.session_state["OpenAvatarImg"] = "./img/logo/kimi-logo.png"
             else:
                 st.session_state["OpenAvatarImg"] = "assistant"
             aa_temperature = st.selectbox(label="`2. Temperature (0~1)`",
