@@ -276,6 +276,8 @@ async def main():
             aa_llm_model = st.selectbox(label="`1. LLM Model`",
                                         options=["deepseek/deepseek-v3.2",
                                                  "deepseek/deepseek-r1",
+                                                 "moonshotai/kimi-k2-0905",
+                                                 "moonshotai/kimi-k2-thinking",
                                                  "openai/gpt-5.1",
                                                  "anthropic/claude-sonnet-4.5",
                                                  "google/gemini-2.5-pro",
