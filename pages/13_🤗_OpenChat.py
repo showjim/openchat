@@ -276,14 +276,11 @@ async def main():
                                         index=0,
                                         on_change=set_reload_mode)
             aa_llm_model = st.selectbox(label="`1. LLM Model`",
-                                        options=["deepseek/deepseek-v3.2",
-                                                 "deepseek/deepseek-r1",
-                                                 "moonshotai/kimi-k2-0905",
+                                        options=["deepseek/deepseek-v4-pro",
+                                                 "deepseek/deepseek-v4-flash",
+                                                 "moonshotai/kimi-k2.7-code",
                                                  "moonshotai/kimi-k2-thinking",
-                                                 "openai/gpt-5.1",
-                                                 "anthropic/claude-sonnet-4.5",
-                                                 "google/gemini-2.5-pro",
-                                                 "minimax/minimax-m2"
+                                                 "minimax/minimax-m3"
                                                  ],
                                         index=0,
                                         on_change=set_reload_flag)
@@ -327,7 +324,7 @@ async def main():
                                               )
             aa_enable_reasoning = st.select_slider(label="`5. Enable Reasoning`",
                                                    options=["none", "minimal", "low", "medium", "high", "xhigh"],
-                                                   value="none",
+                                                   value="medium",
                                                    on_change=set_reload_flag
                                                    )
 
