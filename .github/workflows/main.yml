@@ -60,8 +60,3 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
         # run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
-
-#      # Trigger redeploy on dokploy => project webhooks settings
-#      - name: Trigger dokploy redeploy
-#        run: |
-#          curl -X POST "https://dokploy.taishanstone.top/api/deploy/f1bV5wSNJkFCEGh0WQzSs"
